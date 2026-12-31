@@ -3,12 +3,12 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { detectHostingPlatform } from '../../lib/hostPlatform.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
-〔❂〕 🌐 bw.vercel.app
+〔❂〕 🤖 orbit-doom
+〔❂〕 👑 Timothy45
+〔❂〕 📞 wa.me/260767063077
+〔❂〕 🌐 orbit-doom.onrender.com
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> ©𝐨𝐫𝐛𝐢𝐭-𝐝𝐨𝐨𝐦 • 𝟐𝟎𝟐𝟕`;
 
 const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${msg.replace(/\n/g, '\n〔❂〕 ')} 」
@@ -38,7 +38,7 @@ export default {
     description: 'Checks the bot response time and server status',
     run: async (context) => {
         const { client, m, toxicspeed, prefix } = context;
-        const bName = botname || 'BW-MD';
+        const bName = botname || 'orbit-doom';
         try {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             await client.sendMessage(m.chat, { react: { text: '⚡', key: m.reactKey } });
@@ -64,6 +64,7 @@ export default {
 
             const text = fmt(
 `${greeting}, ${displayName}
+Bot : ${bName}
 Prefix : ${prefix || '.'}
 ━━━━━━━━━━━━━━━
 
