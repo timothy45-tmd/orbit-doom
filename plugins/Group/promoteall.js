@@ -1,0 +1,65 @@
+import middleware from '../../utils/botUtil/middleware.js';
+import { resolveTargetJid } from '../../lib/lidResolver.js';
+
+const FOOT = `【━━━━━━━━━━━━━━━】
+〔❂〕 🤖 BW-MD
+〔❂〕 👑 frediezra
+〔❂〕 📞 wa.me/255726593977
+〔❂〕 🌐 bw.vercel.app
+【━━━━━━━━━━━━━━━】
+> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+
+const box = (title, lines) => `【━━━━━━━━━━━━━━━】
+〔❂〕 「 ${title} 」
+〔❂〕
+${(Array.isArray(lines) ? lines : [lines]).map(l => `〔❂〕 ${l.replace(/\n/g, '\n〔❂〕 ')}`).join('\n')}
+${FOOT}`;
+
+const resolveP = (p, participants) => {
+    if (p.pn) return String(p.pn).replace(/\D/g, '') + '@s.whatsapp.net';
+    const base = p.jid || p.id || '';
+    if (base && !base.endsWith('@lid')) return base.split(':')[0].split('@')[0].replace(/\D/g, '') + '@s.whatsapp.net';
+    return resolveTargetJid(base, participants);
+};
+
+export default {
+    name: 'promoteall',
+    aliases: ['pall'],
+    description: 'Promotes all non-admin members to admin',
+    run: async (context) => {
+        await middleware(context, async () => {
+            const { client, m, isBotAdmin } = context;
+            await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
+
+            if (!m.isGroup) return client.sendMessage(m.chat, { text: box('ERROR', ['Group only command.']) });
+            if (!isBotAdmin) return client.sendMessage(m.chat, { text: box('ERROR', ['Make me admin first.']) });
+
+            try {
+                const meta = await client.groupMetadata(m.chat);
+                const participants = meta.participants;
+                const nonAdmins = participants.filter(p => p.admin !== 'admin' && p.admin !== 'superadmin');
+                const jids = nonAdmins.map(p => resolveP(p, participants)).filter(Boolean);
+
+                if (!jids.length) return client.sendMessage(m.chat, { text: box('PROMOTEALL', ["Everyone's already an admin. Nothing to do."]) });
+
+                await client.sendMessage(m.chat, { text: box('PROMOTEALL', [`Promoting ${jids.length} members...`]) });
+
+                const batchSize = 5;
+                let promoted = 0;
+                for (let i = 0; i < jids.length; i += batchSize) {
+                    const batch = jids.slice(i, i + batchSize);
+                    try { await client.groupParticipantsUpdate(m.chat, batch, 'promote'); promoted += batch.length; } catch {}
+                    if (i + batchSize < jids.length) await new Promise(r => setTimeout(r, 1500));
+                }
+
+                await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
+                await client.sendMessage(m.chat, {
+                    text: box('PROMOTEALL', [`Done. ${promoted} member(s) promoted to admin.`, `You made everyone a boss. Congrats on the chaos.`])
+                });
+            } catch (err) {
+                await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
+                await client.sendMessage(m.chat, { text: box('ERROR', [`Failed: ${err.message?.slice(0, 60)}`]) });
+            }
+        });
+    }
+};

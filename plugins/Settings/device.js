@@ -1,0 +1,124 @@
+import { getSettings, updateSetting } from '../../database/config.js';
+import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
+import { resolveSenderJid } from '../../lib/lidResolver.js';
+import { getDevice } from '@whiskeysockets/baileys';
+
+const FOOT = `【━━━━━━━━━━━━━━━】
+〔❂〕 🤖 BW-MD
+〔❂〕 👑 frediezra
+〔❂〕 📞 wa.me/255726593977
+〔❂〕 🌐 bw.vercel.app
+【━━━━━━━━━━━━━━━】
+> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+
+const fmt = (msg) => `【━━━━━━━━━━━━━━━】
+〔❂〕 「 DEVICE MODE 」
+〔❂〕
+〔❂〕 ${msg.replace(/\n/g, '\n〔❂〕 ')}
+${FOOT}`;
+
+const VALID_VALUES = ['android', 'ios', 'default'];
+
+const DEVICE_LABELS = {
+    android: 'Android',
+    ios: 'iOS',
+    web: 'Web',
+    desktop: 'Desktop',
+    unknown: 'Unknown'
+};
+
+export default {
+    name: 'device',
+    aliases: ['setdevice', 'devicemode', 'platform', 'deviceset', 'setplatform'],
+    description: 'Reply to a message with no args to detect that user\'s device. Use android/ios/default with no reply to set the bot\'s button/text mode.',
+    run: async (context) => {
+        await ownerMiddleware(context, async () => {
+            const { client, m, args, prefix } = context;
+            await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
+
+            const value = (args[0] || '').toLowerCase().trim();
+
+            if (!value && m.quoted) {
+                try {
+                    const quotedId = m.quoted.id || '';
+                    let detected = 'unknown';
+                    try {
+                        detected = getDevice(quotedId) || 'unknown';
+                    } catch {
+                        detected = 'unknown';
+                    }
+
+                    const rawParticipant = m.msg?.contextInfo?.participant || '';
+                    let targetJid = m.quoted.sender || rawParticipant || '';
+                    if (targetJid && targetJid.endsWith('@lid')) {
+                        const resolved = await resolveSenderJid(
+                            targetJid,
+                            m.chat,
+                            client,
+                            { participant: rawParticipant, participantAlt: m.msg?.contextInfo?.participantAlt }
+                        ).catch(() => null);
+                        if (resolved) targetJid = resolved;
+                    }
+                    const num = targetJid ? targetJid.split('@')[0].split(':')[0].replace(/\D/g, '') : null;
+                    const label = DEVICE_LABELS[detected] || 'Unknown';
+                    const isLidTag = targetJid && targetJid.endsWith('@lid') ? ' (LID unresolved)' : '';
+
+                    await client.sendMessage(m.chat, { react: { text: detected === 'unknown' ? '⚠️' : '✅', key: m.reactKey } });
+                    return await client.sendMessage(m.chat, {
+                        text: fmt(
+                            num
+                                ? `@${num}${isLidTag} is using: *${label}*${detected === 'unknown' ? '\nCould not be determined from this message.' : ''}`
+                                : `Device: *${label}*\nSender could not be identified.${detected === 'unknown' ? '\nCould not be determined from this message.' : ''}`
+                        ),
+                        mentions: num && targetJid && !targetJid.endsWith('@lid') ? [targetJid] : []
+                    });
+                } catch (e) {
+                    await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
+                    return await client.sendMessage(m.chat, {
+                        text: fmt(`Failed to detect device: ${e?.message || e}`)
+                    });
+                }
+            }
+
+            if (!value) {
+                const settings = await getSettings();
+                const current = settings.device || process.env.DEVICE || 'default';
+                await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
+                return await client.sendMessage(m.chat, {
+                    text: fmt(
+                        `Current device mode: *${current.toUpperCase()}*\n\nandroid / default — Uses select list buttons\ndevice ios — Text-only responses (no buttons)\n\nUsage: *${prefix}device android*\n        *${prefix}device ios*\n        *${prefix}device default*`
+                    )
+                });
+            }
+
+            if (!VALID_VALUES.includes(value)) {
+                await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
+                return await client.sendMessage(m.chat, {
+                    text: fmt(`Invalid value: *${value}*\nAccepted: *android*, *ios*, *default*`)
+                });
+            }
+
+            const settings = await getSettings();
+            const current = settings.device || 'default';
+
+            if (current === value) {
+                await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
+                return await client.sendMessage(m.chat, {
+                    text: fmt(`Device is already set to *${value.toUpperCase()}*. Nothing changed.`)
+                });
+            }
+
+            await updateSetting('device', value);
+            await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
+            return await client.sendMessage(m.chat, {
+                text: fmt(
+                    `Device mode set to *${value.toUpperCase()}*\n\n${
+                        value === 'ios'
+                            ? 'iOS mode: buttons replaced with text-only responses.'
+                            : 'Android mode: select list buttons enabled everywhere.'
+                    }`
+                )
+            });
+        });
+    }
+};
