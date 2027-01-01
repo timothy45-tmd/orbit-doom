@@ -1,0 +1,58 @@
+import { sendInteractive } from '../../lib/sendInteractive.js';
+import { groqChat } from '../../lib/groqChat.js';
+
+const FOOT = `【━━━━━━━━━━━━━━━】
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
+〔❂〕 🌐 bw.vercel.app
+【━━━━━━━━━━━━━━━】
+> © ORBIT-DOOM`;
+
+const box = (title, body) => `【━━━━━━━━━━━━━━━】
+〔❂〕 「 ${title} 」
+〔❂〕
+〔❂〕 ${body.replace(/\n/g, '\n〔❂〕 ')}
+${FOOT}`;
+
+export default async (context) => {
+    const { client, m, text } = context;
+    await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
+
+    if (!text) {
+        await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
+        return sendInteractive(client, m, box('CODEGEN', 'Example usage:\n.codegen Function to calculate triangle area|Python'));
+    }
+
+    let [prompt, language] = text.split("|").map(v => v.trim());
+
+    if (!prompt || !language) {
+        await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
+        return sendInteractive(client, m, box('ERROR', 'Invalid format!\nUse the format: .codegen <prompt>|<language>\nExample: .codegen Check for prime number|JavaScript'));
+    }
+
+    await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
+    try {
+        const { reply: data } = await groqChat({
+            messages: [
+                { role: 'system', content: `You are a code generator. Reply with ONLY the ${language} code for the request, no explanation, no markdown fences.` },
+                { role: 'user', content: prompt }
+            ],
+            temperature: 0.3,
+            max_tokens: 2048
+        });
+
+        if (!data || typeof data !== "string") {
+            await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
+            return sendInteractive(client, m, box('ERROR', 'Failed to retrieve code from API.'));
+        }
+
+        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
+        sendInteractive(client, m, box(`CODEGEN (${language})`, "```" + language.toLowerCase() + "\n" + data.trim() + "\n```"));
+
+    } catch (error) {
+        await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
+        console.error(error);
+        sendInteractive(client, m, box('ERROR', 'An error occurred while processing your request.'));
+    }
+};
