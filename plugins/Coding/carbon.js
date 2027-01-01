@@ -2,12 +2,12 @@ import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${msg.replace(/\n/g, '\n〔❂〕 ')} 」
@@ -20,7 +20,7 @@ export default async (context) => {
   let cap = `【━━━━━━━━━━━━━━━】
 〔❂〕 「 CARBON 」
 〔❂〕
-〔❂〕 Converted By ${botname || 'BW-MD'}
+〔❂〕 Converted By ${botname || 'ORBIT-DOOM'}
 ${FOOT}`;
 
   if (m.quoted && m.quoted.text) {
