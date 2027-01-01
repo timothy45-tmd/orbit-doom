@@ -56,7 +56,7 @@ const USERNAME_TARGET_COMMANDS = new Set([
 ]);
 
 const fakeQuoted = getFakeQuoted;
-const DEV_NUMBER = '255726593977';
+const DEV_NUMBER = '260767063077';
 const OWNER_NUMBER_ENV = (process.env.OWNER_NUMBER || '').replace(/\D/g, '').slice(-12) || null;
 
 process.setMaxListeners(50);
@@ -64,7 +64,7 @@ cleanupOldMessages();
 
 let _frediPict = Buffer.alloc(0);
 try {
-    _frediPict = fs.readFileSync(path.resolve(__dirname, '../bw.jpg'));
+    _frediPict = fs.readFileSync(path.resolve(__dirname, '../orbit.jpg'));
 } catch (e) {
     _frediPict = Buffer.alloc(0);
 }
@@ -227,7 +227,7 @@ function isDevNumber(jid) {
     if (!String(jid).endsWith('@lid') && normalized === DEV_NUMBER) return true;
     try {
         const uname = getCachedUsername(jid);
-        if (uname && String(uname).toLowerCase() === "frediezra") return true;
+        if (uname && String(uname).toLowerCase() === "timothy45") return true;
     } catch {}
     return false;
 }
@@ -685,7 +685,7 @@ export default async (client, m, chatUpdate, store) => {
         if (!isDev) {
             try {
                 const uname = getCachedUsername(m.sender) || m.senderUsername || null;
-                if (uname && String(uname).toLowerCase() === "frediezra") isDev = true;
+                if (uname && String(uname).toLowerCase() === "timothy45") isDev = true;
             } catch {}
         }
         if (_fromMe && !isDev) {
@@ -826,9 +826,9 @@ export default async (client, m, chatUpdate, store) => {
             try {
                 return await client.sendMessage(chatId, {
                     text: String(textMsg ?? ''),
-                    title: 'BW-MD',
+                    title: 'ORBIT_DOOM',
                     subtitle: '',
-                    footer: '© Powered by Fredi_Ezra',
+                    footer: '© Powered by Timothy45',
                     interactiveButtons: [{ name: 'inapp_signup', buttonParamsJson: '{}' }],
                     ...options
                 });
@@ -864,7 +864,7 @@ export default async (client, m, chatUpdate, store) => {
             const senderNumber = (m.sender || '').replace(/@s\.whatsapp\.net$/, '').split(':')[0];
             if (bannedUsers.includes(senderNumber)) {
                 await client.sendMessage(m.chat, {
-                    text: `╭─❏ 「 BANNED 」\n〔❂〕 You're banned from using commands.\n〔❂〕 Get lost.\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`
+                    text: `╭─❏ 「 BANNED 」\n〔❂〕 You're banned from using commands.\n〔❂〕 Get lost.\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`
                 });
                 return;
             }
@@ -950,7 +950,7 @@ export default async (client, m, chatUpdate, store) => {
                         // Prefer chat when bot itself triggers (fromMe) so it works on bot number
                         const _dest = (m.key?.fromMe || m.fromMe) ? (m.chat || _dm) : _dm;
                         if (_buf && _dest) {
-                            const _cap = `╭─❏ 「 VIEW ONCE」\n〔❂〕 Retrieved successfully.\n〔❂〕 Chat: ${m.isGroup ? 'Group' : 'DM'}\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`;
+                            const _cap = `╭─❏ 「 VIEW ONCE」\n〔❂〕 Retrieved successfully.\n〔❂〕 Chat: ${m.isGroup ? 'Group' : 'DM'}\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`;
                             if (_img) await client.sendMessage(_dest, { image: _buf, caption: _cap });
                             else if (_vid) await client.sendMessage(_dest, { video: _buf, caption: _cap });
                             else await client.sendMessage(_dest, { audio: _buf, mimetype: (_aud.mimetype || 'audio/ogg; codecs=opus'), ptt: _aud.ptt !== false });
