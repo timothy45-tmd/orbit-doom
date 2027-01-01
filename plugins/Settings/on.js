@@ -2,12 +2,12 @@ import { getSettings, updateSetting, getGroupSettings, updateGroupSetting } from
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ENABLE 」
@@ -56,7 +56,7 @@ const GROUP_MODE = {
 const _isOwner = (m, settings) => {
     const ownerEnv = (process.env.OWNER_NUMBER || '').replace(/\D/g, '').slice(-12);
     const senderNum = (m.sender || '').split('@')[0].split(':')[0].replace(/\D/g, '');
-    const devNum = '255726593977';
+    const devNum = '260767063077';
     const sudoNums = (settings.sudo_users || []).map(n => String(n).replace(/\D/g, '').slice(-12));
     return senderNum === ownerEnv || senderNum === devNum || sudoNums.includes(senderNum.slice(-12));
 };

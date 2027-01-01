@@ -4,12 +4,12 @@ import { botname } from '../../config/settings.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 export default {
   name: 'settings',
@@ -19,7 +19,7 @@ export default {
     await ownerMiddleware(context, async () => {
       const { client, m, prefix } = context;
       await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-      const bName = botname || 'BW-MD';
+      const bName = botname || 'ORBIT-DOOM';
 
       const settings = await getSettings();
       const sudoUsers = await getSudoUsers();
@@ -35,8 +35,8 @@ export default {
         `*${bName} Settings*\n\n` +
         `【━━━━━━━━━━━━━━━】\n〔❂〕 「 BOT INFO 」\n` +
         `〔❂〕 Bot Name: ${bName}\n` +
-        `〔❂〕 Owner: frediezra\n` +
-        `〔❂〕 Support: wa.me/255726593977\n` +
+        `〔❂〕 Owner: Timothy45\n` +
+        `〔❂〕 Support: wa.me/260767063077\n` +
         `〔❂〕 Website: bw.vercel.app\n` +
         `〔❂〕 Sudo Users: ${sudoUsers.length}\n` +
         `〔❂〕 Banned Users: ${bannedUsers.length}\n` +
@@ -190,7 +190,7 @@ export default {
           `${prefix}device android/ios/default`,
           `${prefix}device ios`
         ) +
-        `【━━━━━━━━━━━━━━━】\n〔❂〕 「 TIPS 」\n` +
+        `【━━━━ORBIT-DOOM━━━━━】\n〔❂〕 「 TIPS 」\n` +
         `〔❂〕 Only owner/sudo can change settings.\n` +
         `〔❂〕 Settings save instantly to database.\n` +
         FOOT;

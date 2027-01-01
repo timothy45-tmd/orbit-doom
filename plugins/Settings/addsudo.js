@@ -4,12 +4,12 @@ import { resolvePhoneNumber, resolveSenderJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const box = (title, body) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -73,6 +73,6 @@ export default async (context) => {
 
         await addSudoUser(numberToAdd);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        return sendInteractive(client, m, box('ADD SUDO', `Bow down!\n${numberToAdd} is now a Sudo King!`));
+        return sendInteractive(client, m, box('ADD SUDO', `Bow down!\n${numberToAdd} is now a Sudo orbit-doom control));
     });
 };

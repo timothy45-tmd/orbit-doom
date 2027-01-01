@@ -5,12 +5,12 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (message) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 EVENTS 」
@@ -57,7 +57,7 @@ export default async (context) => {
 
     } catch (error) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      console.error('BW-MD: Error in events.js:', error.stack);
+      console.error('ORBIT-DOOM: Error in events.js:', error.stack);
       await client.sendMessage(m.chat, {
         text: fmt(`Couldn't update events. Database error: ${error.message}. Please try later.`)
       }, { ad: true });

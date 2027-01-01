@@ -4,12 +4,12 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (title, lines) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -60,7 +60,7 @@ export default {
                 try {
                     const btnV2 = new ButtonV2(client);
                     btnV2.setBody(bodyText)
-                        .setFooter('BW-MD • Best World')
+                        .setFooter('ORBIT-DOOM')
                         .addButton('🌐 PUBLIC', `${prefix}mode public`)
                         .addButton('🔒 PRIVATE', `${prefix}mode private`)
                         .addButton('👥 GROUP', `${prefix}mode group`);

@@ -3,15 +3,15 @@ import { getSettings, updateSetting } from '../../database/config.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const DEV_NUMBER = '255726593977';
+const DEV_NUMBER = '260767063077';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (title, lines) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -20,9 +20,9 @@ const fmt = (title, lines) => `【━━━━━━━━━━━━━━━�
 ${FOOT}`;
 
 export default {
-    name: 'bwai',
+    name: 'orbitai',
     aliases: ['devai', 'bwagent'],
-    description: 'Toggle BW-MD GitHub AI (dev only)',
+    description: 'Toggle ORBIT-DOOM GitHub AI (dev only)',
     run: async (context) => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -32,7 +32,7 @@ export default {
         if (senderNum !== DEV_NUMBER) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return client.sendMessage(m.chat, {
-                text: fmt('BWAI', ['Access denied.', 'Dev-only feature. Not your toy.'])
+                text: fmt('ORBITAI', ['Access denied.', 'Dev-only feature. Not your toy.'])
             });
         }
 
@@ -42,20 +42,20 @@ export default {
 
             if (value === 'on' || value === 'off') {
                 const newState = value === 'on';
-                await updateSetting('bwagent', newState);
+                await updateSetting('orbitagent', newState);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 return client.sendMessage(m.chat, {
-                    text: fmt('BWAI', newState
+                    text: fmt('ORBITAI', newState
                         ? ['Status: ✅ ON', 'GitHub AI agent active. Just text me GitHub tasks.']
                         : ['Status: ❌ OFF', 'GitHub AI disabled.'])
                 });
             }
 
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-            await sendInteractive(client, m, fmt('BWAI', `Status: ${settings.bwagent ? 'ON ✅' : 'OFF ❌'}\n\nOptions:\n${prefix}bwai on\n${prefix}bwai off`));
+            await sendInteractive(client, m, fmt('ORBITAI', `Status: ${settings.bwagent ? 'ON ✅' : 'OFF ❌'}\n\nOptions:\n${prefix}bwai on\n${prefix}bwai off`));
 
         } catch {
-            client.sendMessage(m.chat, { text: fmt('BWAI', 'something broke. try again.') });
+            client.sendMessage(m.chat, { text: fmt('ORBITAI', 'something broke. try again.') });
         }
     }
 };

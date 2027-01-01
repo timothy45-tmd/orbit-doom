@@ -2,12 +2,12 @@ import { getSettings, getAllowedUsers, addAllowedUser, removeAllowedUser } from 
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const box = (title, lines) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -57,7 +57,7 @@ export default {
                     const raw = args.slice(1).join('');
                     const num = cleanNumber(raw);
                     if (!num || num.length < 6) {
-                        return client.sendMessage(m.chat, { text: box('ALLOW', [`Provide a valid number.`, `Example: ${prefix}allow remove 254712345678`]) });
+                        return client.sendMessage(m.chat, { text: box('ALLOW', [`Provide a valid number.`, `Example: ${prefix}allow remove 260767063077`]) });
                     }
                     await removeAllowedUser(num);
                     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
@@ -74,8 +74,8 @@ export default {
                             'Status: AutoAI OFF',
                             `Allowed users: ${list.length}`,
                             '',
-                            `Add: ${prefix}allow 254712345678`,
-                            `Remove: ${prefix}allow remove 254712345678`,
+                            `Add: ${prefix}allow 260767063077`,
+                            `Remove: ${prefix}allow remove 255784766591`,
                             `List: ${prefix}allow list`
                         ])
                     });
