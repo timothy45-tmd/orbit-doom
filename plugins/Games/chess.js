@@ -292,7 +292,13 @@ export default {
       const { sendHtmlView } = await import('../../lib/WABuilder.js');
       await sendHtmlView(sock, m.chat, HTML_APP, { quoted: m });
     } catch (error) {
-      await client.sendMessage(m.chat, { text: `【━━━━━━━━━━━━━━━】\n〔❂〕 「 CHESS 」\n〔❂〕 Mini-app couldn't render on this client.\n〔❂〕 🤖 BW-MD\n〔❂〕 👑 frediezra\n〔❂〕 📞 wa.me/255726593977\n〔❂〕 🌐 bw.vercel.app\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝` }).catch(() => {});
+      await client.sendMessage(m.chat, { text: `【━━━━━━━━━━━━━━━】
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
+〔❂〕 🌐 bw.vercel.app
+【━━━━━━━━━━━━━━━】
+> © ORBIT-DOOM`; }).catch(() => {});
     }
   }
 };
