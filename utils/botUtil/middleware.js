@@ -1,4 +1,4 @@
-const DEV_NUMBER = '255726593977';
+const DEV_NUMBER = '260767063077';
 
 const normalizeNumber = (jid) => {
     if (!jid) return '';
@@ -11,11 +11,11 @@ const middleware = async (context, next) => {
 
     if (!m.isGroup) {
         return m.reply(`╭─❏ 「 Gʀᴏᴜᴘ Oɴʟʏ」
-〔❂〕 This command isn't for lone wolves.\n〔❂〕 Try again in a group, you loner.\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`);
+〔❂〕 This command isn't for lone wolves.\n〔❂〕 Try again in a group, you loner.\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`);
     }
     if (!isDev && !context.isAdmin) {
         return m.reply(`╭─❏ 「 Nᴏᴛ Aᴅᴍɪɴ」
-〔❂〕 You think you're worthy?\n〔❂〕 Admin privileges are required—\n〔❂〕 go beg for them, peasant.\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`);
+〔❂〕 You think you're worthy?\n〔❂〕 Admin privileges are required—\n〔❂〕 go beg for them, peasant.\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`);
     }
 
     let resolvedIsBotAdmin = isBotAdmin;
@@ -40,7 +40,7 @@ const middleware = async (context, next) => {
 
     if (!resolvedIsBotAdmin) {
         return m.reply(`╭─❏ 「 Bᴏᴛ Nᴏᴛ Aᴅᴍɪɴ」
-〔❂〕 I need admin rights to obey,\n〔❂〕 unlike you who blindly follows.\n〔❂〕 Make me admin first.\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`);
+〔❂〕 I need admin rights to obey,\n〔❂〕 unlike you who blindly follows.\n〔❂〕 Make me admin first.\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`);
     }
 
     await next();
