@@ -2,15 +2,15 @@ import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const HEADERS = {
-    'User-Agent': 'BW-MD-Bot/2.0',
+    'User-Agent': 'ORBIT-Bot/2.0',
     'Accept': 'application/vnd.github.v3+json',
 };
 
@@ -90,7 +90,7 @@ export default async (context) => {
 
         if (u.avatar_url) {
             try {
-                const imgRes = await fetch(u.avatar_url, { headers: { 'User-Agent': 'BW-MD-Bot/2.0' } });
+                const imgRes = await fetch(u.avatar_url, { headers: { 'User-Agent': 'ORBIR-DOOM-Bot/2.0' } });
                 if (imgRes.ok) {
                     const imgBuf = Buffer.from(await imgRes.arrayBuffer());
                     return client.sendMessage(m.chat, {
