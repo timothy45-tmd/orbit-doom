@@ -2,12 +2,12 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveTargetJid } from '../../lib/lidResolver.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (title, msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -15,7 +15,7 @@ const fmt = (title, msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 ${msg.replace(/\n/g, '\n〔❂〕 ')}
 ${FOOT}`;
 
-const DEVELOPER_NUMBER = "255726593977";
+const DEVELOPER_NUMBER = "260767063077";
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 

@@ -2,12 +2,12 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const box = (title, body) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -55,7 +55,7 @@ export default async (context) => {
 
         if (!targetJid) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, box('CLEAR', 'Give me a number or a group JID.\nExample: .clear 255726593977\nExample: .clear 120363@g.us'));
+            return sendInteractive(client, m, box('CLEAR', 'Give me a number or a group JID.\nExample: .clear 260767063077\nExample: .clear 120363@g.us'));
         }
 
         if (targetJid.endsWith('@broadcast') || targetJid.endsWith('@newsletter')) {

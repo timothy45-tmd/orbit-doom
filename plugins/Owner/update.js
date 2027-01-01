@@ -11,12 +11,12 @@ import path from 'path';
 const execAsync = promisify(exec);
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 UPDATE 」
@@ -28,7 +28,7 @@ const REPO = (process.env.GITHUB_REPO || 'darkheart255/Bw-Md').replace(/^https?:
 const SKIP = new Set(['.git','node_modules','.env','config.env','session.json','creds.json','auth','Session','session']);
 const doRestart = (root) => {
     setTimeout(() => {
-        exec('pm2 restart bw-md || pm2 restart all', { cwd: root }, (err) => {
+        exec('pm2 restart orbit doom || pm2 restart all', { cwd: root }, (err) => {
             if (err) {
                 try {
                     const out = fs.openSync(path.join(root, 'bot.log'), 'a');
@@ -104,11 +104,11 @@ async function performZipUpdate(client, m, opts, root) {
     let AdmZip;
     try { AdmZip = (await import('adm-zip')).default; } catch { throw new Error('adm-zip missing. Run npm install.'); }
     await sendInteractive(client, m, fmt('No git — downloading latest from GitHub...'));
-    const zipPath = path.join(root, '.bw_update.zip');
-    const exRoot  = path.join(root, '.bw_update');
+    const zipPath = path.join(root, '.orbit_update.zip');
+    const exRoot  = path.join(root, '.orbit_update');
     const res = await axios.get('https://github.com/' + REPO + '/archive/refs/heads/main.zip', {
         responseType: 'arraybuffer', timeout: 120000, maxContentLength: Infinity, maxBodyLength: Infinity,
-        headers: { 'User-Agent': 'BW-MD' }
+        headers: { 'User-Agent': 'orbit-doom' }
     });
     fs.writeFileSync(zipPath, Buffer.from(res.data));
     fs.rmSync(exRoot, { recursive: true, force: true });
@@ -141,7 +141,7 @@ async function performZipUpdate(client, m, opts, root) {
 export default {
     name: 'update',
     aliases: ['botupdate', 'selfupdate', 'checkupdate', 'upd'],
-    description: 'Update BW-MD and Baileys — checks versions first and only updates what is outdated (.update check / .update force)',
+    description: 'Update ORBIT-DOOM and Baileys — checks versions first and only updates what is outdated (.update check / .update force)',
     run: async (context) => {
         await ownerMiddleware(context, async () => {
             const { client, m, args } = context;
@@ -165,7 +165,7 @@ export default {
                 const bailsOutdated = !bailsLocal || (bailsLatest ? cmpVer(bailsLatest, bailsLocal) > 0 : false);
 
                 const statusLines = [
-                    'BW-MD: ' + (botLocal || 'unknown') + ' → ' + (botLatest || 'unknown') + (botOutdated ? ' ⬆️' : ' ✅'),
+                    'ORBIT-DOOM: ' + (botLocal || 'unknown') + ' → ' + (botLatest || 'unknown') + (botOutdated ? ' ⬆️' : ' ✅'),
                     'Baileys: ' + (bailsLocal || 'not installed') + ' → ' + (bailsLatest || 'unknown') + (bailsOutdated ? ' ⬆️' : ' ✅')
                 ];
 
@@ -211,10 +211,10 @@ export default {
                     try { await execAsync('git rev-parse --is-inside-work-tree', opts); isGit = true; } catch {}
                     if (isGit) {
                         const r = await performGitUpdate(client, m, opts);
-                        notes.push('BW-MD updated to ' + r.head + ' (' + r.depNote + ')');
+                        notes.push('ORBIT-DOOM updated to ' + r.head + ' (' + r.depNote + ')');
                     } else {
                         const r = await performZipUpdate(client, m, opts, root);
-                        notes.push('BW-MD updated from zip (' + r.depNote + ')');
+                        notes.push('ORBIT-DOOM updated from zip (' + r.depNote + ')');
                     }
                 }
 

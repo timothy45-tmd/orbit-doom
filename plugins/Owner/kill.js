@@ -2,12 +2,12 @@ import middleware from '../../utils/botUtil/middleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const box = (title, body) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -48,7 +48,7 @@ export default async (context) => {
         await sendInteractive(client, m, box('TERMINATION', `GROUP TERMINATION INITIATED\nRemoving ${usersToKick.length} participants.\nThe group will be renamed.\nTHIS PROCESS CANNOT BE STOPPED.`));
 
         try { await client.groupUpdateSubject(m.chat, "Proven Useless🦄🚮"); } catch (e) {}
-        try { await client.groupUpdateDescription(m.chat, "Terminated by BW-MD\n\nA collection of digital disappointments. Your contributions were as valuable as your existence—negligible."); } catch (e) {}
+        try { await client.groupUpdateDescription(m.chat, "Terminated by ORBIT-DOOM\n\nA collection of digital disappointments. Your contributions were as valuable as your existence—negligible."); } catch (e) {}
         try { await client.groupRevokeInvite(m.chat); } catch (e) {}
         try { await client.groupSettingUpdate(m.chat, 'announcement'); } catch (e) {}
 
