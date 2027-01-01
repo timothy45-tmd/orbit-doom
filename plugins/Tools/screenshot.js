@@ -1,11 +1,11 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM `;
 
 const box = (title, body) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -18,7 +18,7 @@ export default async (context) => {
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
   try {
-    const cap = box('SCREENSHOT', `Screenshot by ${botname || 'BW-MD'}`);
+    const cap = box('SCREENSHOT', `Screenshot by ${botname || 'ORBIT-DOOM'}`);
 
     if (!text) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

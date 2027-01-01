@@ -1,11 +1,11 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM `;
 
 const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 CATBOX 」
@@ -38,7 +38,7 @@ export default {
             const buff = await q.download();
             const mime = q.mimetype || 'application/octet-stream';
             const ext = mime.split('/')[1]?.split(';')[0]?.replace('jpeg','jpg') || 'bin';
-            const filename = `bwmd_${Date.now()}.${ext}`;
+            const filename = `orbitdoom_${Date.now()}.${ext}`;
             const size = fmtSize(buff.length);
 
             await sendInteractive(client, m, fmt(`Uploading ${filename} (${size}) to Catbox...`));
@@ -54,7 +54,7 @@ export default {
                 const res = await fetch('https://catbox.moe/user/api.php', {
                     method: 'POST',
                     body: form,
-                    headers: { 'User-Agent': 'BW-MD/1.0' }
+                    headers: { 'User-Agent': 'ORBIT-DOOM/1.0' }
                 });
 
                 const text = (await res.text()).trim();
@@ -73,7 +73,7 @@ export default {
                     const fallbackRes = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', {
                         method: 'POST',
                         body: fallbackForm,
-                        headers: { 'User-Agent': 'BW-MD/1.0' }
+                        headers: { 'User-Agent': 'ORBIT-DOOM/1.0' }
                     });
 
                     const fallbackText = (await fallbackRes.text()).trim();

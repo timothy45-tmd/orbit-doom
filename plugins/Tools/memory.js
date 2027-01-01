@@ -41,11 +41,11 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
               `〔❂〕 🟢 Node:       ${process.version}\n` +
               `〔❂〕 💻 Platform:   ${process.platform}\n` +
               `〔❂〕\n` +
-              `〔❂〕 🤖 BW-MD\n` +
-              `〔❂〕 👑 frediezra\n` +
-              `〔❂〕 📞 wa.me/255726593977\n` +
+              `〔❂〕 🤖 ORBIT-DOOM\n` +
+              `〔❂〕 👑 Timothy45\n` +
+              `〔❂〕 📞 wa.me/260767063077\n` +
               `【━━━━━━━━━━━━━━━】\n` +
-              `> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+              `> © ORBIT-DOOM`;
 
           await sendInteractive(client, m, msg);
       }

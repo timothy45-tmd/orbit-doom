@@ -6,11 +6,11 @@ const box = (title, body) => `【━━━━━━━━━━━━━━━�
 〔❂〕
 〔❂〕 ${body.replace(/\n/g, '\n〔❂〕 ')}
 〔❂〕
-〔❂〕 🤖 Bot   : BW-MD
-〔❂〕 👑 Owner : frediezra
-〔❂〕 📞 Dev   : wa.me/255726593977
+〔❂〕 🤖 Bot   : ORBIT-DOOM 
+〔❂〕 👑 Owner : Timothy45 
+〔❂〕 📞 Dev   : wa.me/260767063077
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM `;
 
 export default {
   name: 'amverify',

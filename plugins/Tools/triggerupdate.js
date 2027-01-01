@@ -10,12 +10,11 @@ import path from 'path';
 const execAsync = promisify(exec);
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
-〔❂〕 🌐 bw.vercel.app
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM `;
 
 const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 UPDATE 」
@@ -23,9 +22,9 @@ const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 ${msg.replace(/\n/g, '\n〔❂〕 ')}
 ${FOOT}`;
 
-const REPO = (process.env.GITHUB_REPO || 'darkheart255/Bw-Md').replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
+const REPO = (process.env.GITHUB_REPO || 'timothy45-tmd/orbit-doom').replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
 const SKIP = new Set(['.git','node_modules','.env','config.env','session.json','creds.json','auth','Session','session']);
-const doRestart = (root) => { setTimeout(() => exec('pm2 restart bw-md || pm2 restart all', { cwd: root }, () => process.exit(0)), 1500); };
+const doRestart = (root) => { setTimeout(() => exec('pm2 restart orbit-doom || pm2 restart all', { cwd: root }, () => process.exit(0)), 1500); };
 
 async function performGitUpdate(client, m, opts, root) {
     await sendInteractive(client, m, fmt('Git repo — pulling latest code...'));
@@ -57,11 +56,11 @@ async function performZipUpdate(client, m, opts, root) {
     let AdmZip;
     try { AdmZip = (await import('adm-zip')).default; } catch { return sendInteractive(client, m, fmt('adm-zip missing. Run npm install.')); }
     await sendInteractive(client, m, fmt('No git — downloading latest from GitHub...'));
-    const zipPath = path.join(root, '.bw_update.zip');
-    const exRoot  = path.join(root, '.bw_update');
+    const zipPath = path.join(root, '.orbit_update.zip');
+    const exRoot  = path.join(root, '.orbit_update');
     const res = await axios.get('https://github.com/' + REPO + '/archive/refs/heads/main.zip', {
         responseType: 'arraybuffer', timeout: 120000, maxContentLength: Infinity, maxBodyLength: Infinity,
-        headers: { 'User-Agent': 'BW-MD' }
+        headers: { 'User-Agent': 'ORBIT-DOOM' }
     });
     fs.writeFileSync(zipPath, Buffer.from(res.data));
     fs.rmSync(exRoot, { recursive: true, force: true });
