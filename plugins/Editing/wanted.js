@@ -2,12 +2,12 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 let canvacord = null; try { canvacord = (await import("canvacord")).default ?? (await import("canvacord")); } catch {}
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const box = (title, body) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -19,7 +19,7 @@ export default async (context) => {
     const { client, m, Tag, botname } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    let cap = box('WANTED', `Converted By ${botname || 'BW-MD'}`);
+    let cap = box('WANTED', `Converted By ${botname || 'ORBIT-DOOM'}`);
 
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 

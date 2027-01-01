@@ -9,12 +9,12 @@ import path from 'path';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 BRAT 」
@@ -60,8 +60,8 @@ export default {
             await fs.writeFile(tempFile, imageResponse.data);
 
             const sticker = new Sticker(tempFile, {
-                pack: packname || 'BW-MD',
-                author: author || 'frediezra',
+                pack: packname || 'ORBIT-DOOM',
+                author: author || 'Timothy45',
                 type: StickerTypes.FULL,
                 categories: ['🤩', '🎉'],
                 id: '12345',

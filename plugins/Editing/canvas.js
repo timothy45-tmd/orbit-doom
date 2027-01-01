@@ -4,12 +4,12 @@ import { getSettings } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const box = (title, body) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -53,7 +53,7 @@ export default {
         const rawType = (parts[1] || 'spotify').toLowerCase();
         const type = CANVAS_TYPES.includes(rawType) ? rawType : 'spotify';
         const text = parts[2] || '';
-        const watermark = parts[3] || 'BW-MD';
+        const watermark = parts[3] || 'ORBIT-DOOM';
 
         if (parts[1] && !CANVAS_TYPES.includes(rawType)) {
             return sendInteractive(client, m, box('ERROR', `Invalid type: *${parts[1]}*\n\nValid types:\n${typesList}`));

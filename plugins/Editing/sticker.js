@@ -5,12 +5,12 @@ import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 STICKER 」
@@ -106,8 +106,8 @@ export default async (context) => {
                 const keepWhole = /\b(full|whole|fit|contain)\b/.test(opt);
 
                 const sticker = new Sticker(buffer, {
-                    pack: packname || 'BW-MD',
-                    author: 'frediezra',
+                    pack: packname || 'ORBIT-DOOM',
+                    author: 'Timothy45',
                     type: keepWhole ? StickerTypes.FULL : StickerTypes.CROPPED,
                     categories: ['🤩', '🎉'],
                     id: '12345',
