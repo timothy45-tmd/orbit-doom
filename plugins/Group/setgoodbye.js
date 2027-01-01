@@ -2,13 +2,13 @@ import { getGroupSettings, updateGroupSetting } from '../../database/config.js';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+const FOOT = 【━━━━━━━━━━━━━━━】
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const fmt = (title, msg) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」

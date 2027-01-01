@@ -10,7 +10,7 @@ export default async (context) => {
         const jid = m.chat;
 
         const fmt = (msg) =>
-            `【━━━━━━━━━━━━━━━】\n〔❂〕「 Wᴇʟᴄᴏᴍᴇ 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+            `【━━━━━━━━━━━━━━━】\n〔❂〕「 Wᴇʟᴄᴏᴍᴇ 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `;
 
         try {
             if (!jid.endsWith('@g.us')) {
@@ -56,7 +56,7 @@ export default async (context) => {
             }
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            console.error('BW-MD: Error in welcome.js:', error);
+            console.error('ORBIT-DOOM: Error in welcome.js:', error);
             await client.sendMessage(m.chat, { text: fmt(`Something crashed. Error: ${error.message}`) });
         }
     });

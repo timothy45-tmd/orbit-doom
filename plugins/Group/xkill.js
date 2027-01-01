@@ -8,11 +8,11 @@ export default async (context) => {
 
         if (!m.isGroup) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 XKILL 」\n│ This command is meant for groups.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 XKILL 」\n│ This command is meant for groups.\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `);
         }
         if (!isBotAdmin) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 XKILL 」\n│ I need admin privileges.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 XKILL 」\n│ I need admin privileges.\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `);
         }
 
         const normalizeJid = (jid) => {
@@ -47,10 +47,10 @@ export default async (context) => {
         });
 
         await client.sendMessage(m.chat, { react: { text: '⚠️', key: m.reactKey } });
-        await sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 TERMINATION 」\n│ GROUP TERMINATION INITIATED\n│ Removing ${usersToKick.length} participants.\n│ The group will be renamed.\n│ THIS PROCESS CANNOT BE STOPPED.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+        await sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 TERMINATION 」\n│ GROUP TERMINATION INITIATED\n│ Removing ${usersToKick.length} participants.\n│ The group will be renamed.\n│ THIS PROCESS CANNOT BE STOPPED.\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `);
 
         try { await client.groupUpdateSubject(m.chat, "Proven Useless🦄🚮"); } catch (e) {}
-        try { await client.groupUpdateDescription(m.chat, "Terminated by BW-MD\n\nA collection of digital disappointments. Your contributions were as valuable as your existence—negligible."); } catch (e) {}
+        try { await client.groupUpdateDescription(m.chat, "Terminated by ORBIT-DOOM\n\nA collection of digital disappointments. Your contributions were as valuable as your existence—negligible."); } catch (e) {}
         try { await client.groupRevokeInvite(m.chat); } catch (e) {}
         try { await client.groupSettingUpdate(m.chat, 'announcement'); } catch (e) {}
 
@@ -63,6 +63,6 @@ export default async (context) => {
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 COMPLETE 」\n│ TERMINATION COMPLETE\n│ All participants removed.\n│ Group secured.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+        await sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 COMPLETE 」\n│ TERMINATION COMPLETE\n│ All participants removed.\n│ Group secured.\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `);
     });
 };

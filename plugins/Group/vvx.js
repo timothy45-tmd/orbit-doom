@@ -2,7 +2,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const box = (title, body) => {
     const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `【━━━━━━━━━━━━━━━】\n〔❂〕「 ${title} 」\n${lines}\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+    return `【━━━━━━━━━━━━━━━】\n〔❂〕「 ${title} 」\n${lines}\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `;
 };
 
 const unwrapVO = (msg) => {

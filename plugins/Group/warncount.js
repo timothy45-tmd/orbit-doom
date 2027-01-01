@@ -7,7 +7,7 @@ export default async (context) => {
         const { client, m, args } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN COUNT 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+        const fmt = (msg) => `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN COUNT 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM`;
 
         const groupMetadata = await client.groupMetadata(m.chat);
         const participants = groupMetadata.participants;
@@ -46,7 +46,7 @@ export default async (context) => {
         const remaining = limit - count;
 
         await client.sendMessage(m.chat, {
-            text: `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN COUNT 」\n│ 📊 @${username}\n│ Warns: *${count}/${limit}*\n│ Remaining: *${remaining}*\n│ ${count === 0 ? 'Clean record. For now. 😏' : remaining <= 1 ? "One more and they're OUT. 💀" : 'Walking on thin ice. ⚠️'}\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`,
+            text: `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN COUNT 」\n│ 📊 @${username}\n│ Warns: *${count}/${limit}*\n│ Remaining: *${remaining}*\n│ ${count === 0 ? 'Clean record. For now. 😏' : remaining <= 1 ? "One more and they're OUT. 💀" : 'Walking on thin ice. ⚠️'}\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `,
             mentions: [target]
         });
     });

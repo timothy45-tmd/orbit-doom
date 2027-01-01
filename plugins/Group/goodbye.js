@@ -4,12 +4,12 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 export default async (context) => {
     await middleware(context, async () => {
@@ -58,7 +58,7 @@ ${FOOT}`;
             try {
                 const btnV2 = new ButtonV2(client);
                 btnV2.setBody(bodyText)
-                    .setFooter('BW-MD • Best World')
+                    .setFooter('ORBIT-DOOM')
                     .addButton('𝐎𝐍', `${prefix}goodbye on`)
                     .addButton('𝐎𝐅𝐅', `${prefix}goodbye off`);
                 await btnV2.send(m.chat, { userJid: client.user?.id || '' });
@@ -69,7 +69,7 @@ ${FOOT}`;
             }
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            console.error('BW-MD: Error in goodbye.js:', error);
+            console.error('ORBIT-DOOM: Error in goodbye.js:', error);
             await client.sendMessage(m.chat, { text: fmt(`Something crashed. Error: ${error.message}`) });
         }
     });

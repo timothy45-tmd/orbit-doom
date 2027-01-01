@@ -1,12 +1,12 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const box = (title, body) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -29,7 +29,7 @@ export default {
         }
 
         const input = (context.text || context.q || '').trim();
-        if (!input.includes('|')) return m.reply(box('POLL', 'Format: .poll Question | Option1 | Option2 | ...\nExample: .poll Best bot? | BW-MD | Other bots'));
+        if (!input.includes('|')) return m.reply(box('POLL', 'Format: .poll Question | Option1 | Option2 | ...\nExample: .poll Best bot? | ORBIT-DOOM | Other bots'));
 
         const parts = input.split('|').map(s => s.trim()).filter(Boolean);
         if (parts.length < 3) {

@@ -4,7 +4,7 @@ import { getPollSecret } from '../../lib/pollSecrets.js';
 
 const box = (title, body) => {
     const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `【━━━━━━━━━━━━━━━】\n〔❂〕「 ${title} 」\n${lines}\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+    return `【━━━━━━━━━━━━━━━】\n〔❂〕「 ${title} 」\n${lines}\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `;
 };
 
 export default {
@@ -72,7 +72,7 @@ export default {
             if (options.length <= 3) {
                 await client.sendMessage(m.chat, {
                     text: `📊 *${pollName}*\nTap an option to vote:`,
-                    footer: 'BW-MD poll vote',
+                    footer: 'ORBIT-DOOM poll vote',
                     interactiveButtons: options.map((name) => ({
                         name: 'quick_reply',
                         buttonParamsJson: JSON.stringify({ display_text: name, id: encodePollVoteButton(pollId, creatorJid, secret, name) })
@@ -81,7 +81,7 @@ export default {
             } else {
                 await client.sendMessage(m.chat, {
                     text: `📊 *${pollName}*\nPick an option to vote:`,
-                    footer: 'BW-MD poll vote',
+                    footer: 'ORBIT-DOOM poll vote',
                     buttonText: 'Vote',
                     sections: [{ title: pollName, rows: options.map((name) => ({ title: name, rowId: encodePollVoteButton(pollId, creatorJid, secret, name) })) }]
                 });

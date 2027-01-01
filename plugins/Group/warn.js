@@ -3,7 +3,7 @@ import { resolveTargetJid, resolvePhoneNumber } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveTarget as resolveUserTarget, pickActionableJid, primeGroupUsernames } from '../../lib/usernameResolver.js';
 
-const DEV_NUMBER = '255726593977';
+const DEV_NUMBER = '260767063077';
 
 export default {
     name: 'warn',
@@ -15,7 +15,7 @@ export default {
 
         if (!m.isGroup) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ Group only command.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ Group only command.\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `);
         }
         if (!isAdmin) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -30,14 +30,14 @@ export default {
         let rawJid = picked?.jid || m.quoted?.sender || m.mentionedJid?.[0];
         if (!rawJid) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ Reply to or mention the rat you wanna warn.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ Reply to or mention the rat you wanna warn.\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `);
         }
 
         const participants = groupParticipants;
         const target = picked?.jid || resolveTargetJid(rawJid, participants) || pickActionableJid(rawJid, participants);
         if (!target) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ Couldn't find that person in this group.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ Couldn't find that person in this group.\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `);
         }
 
         const _targetNum = target.split('@')[0].replace(/\D/g, '');
@@ -45,7 +45,7 @@ export default {
         const _botLid = (client.user?.lid || '').split(':')[0].split('@')[0].replace(/\D/g, '');
         if (_targetNum === DEV_NUMBER || _targetNum === _botNum || (_botLid && _targetNum === _botLid)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ That command cannot be used on the dev or the bot.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ That command cannot be used on the dev or the bot.\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM `);
         }
 
         try {
@@ -59,19 +59,19 @@ export default {
                 try { await client.groupParticipantsUpdate(m.chat, [target], 'remove'); } catch {}
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 return client.sendMessage(m.chat, {
-                    text: `【━━━━━━━━━━━━━━━】\n〔❂〕「 KICKED 」\n│ @${userNum} hit \`${count}/${warnLimit}\` warns.\n│ Bye bye rat 👋\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`,
+                    text: `【━━━━━━━━━━━━━━━】\n〔❂〕「 KICKED 」\n│ @${userNum} hit \`${count}/${warnLimit}\` warns.\n│ Bye bye rat 👋\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM`,
                     mentions: [target]
                 });
             }
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return client.sendMessage(m.chat, {
-                text: `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARNED 」\n│ @${userNum}\n│ Warns: \`${count}/${warnLimit}\`\n│ One more and it's the door.\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`,
+                text: `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARNED 」\n│ @${userNum}\n│ Warns: \`${count}/${warnLimit}\`\n│ One more and it's the door.\n【━━━━━━━━━━━━━━━】\n> ©ORBIT-DOOM`,
                 mentions: [target]
             });
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ Failed to warn: ${error.message?.slice(0, 60)}\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`);
+            return sendInteractive(client, m, `【━━━━━━━━━━━━━━━】\n〔❂〕「 WARN 」\n│ Failed to warn: ${error.message?.slice(0, 60)}\n【━━━━━━━━━━━━━━━】\n> © ORBIT-DOOM`);
         }
     }
 };

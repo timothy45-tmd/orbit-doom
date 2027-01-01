@@ -1,13 +1,13 @@
 import https from 'https';
 
-const GH_OWNER = 'darkheart255';
-const GH_REPO  = 'BW-MD';
+const GH_OWNER = 'timothy45-tnd';
+const GH_REPO  = 'orbit-doom';
 const GH_BRANCH = 'main';
 const GH_ASSET_DIR = 'assets/reactions';
 
 const BOX = (title, lines) => {
     const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-    return `【━━━━━━━━━━━━━━━】\n〔❂〕「 ${title} 」\n│\n${body}\n【━━━━━━━━━━━━━━━】\n> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+    return `【━━━━━━━━━━━━━━━】\n〔❂〕「 ${title} 」\n│\n${body}\n【━━━━━━━━━━━━━━━】\n> € Orbit doom`;
 };
 
 async function ghApiPut(token, path, body) {
@@ -20,7 +20,7 @@ async function ghApiPut(token, path, body) {
             headers: {
                 'Authorization': `token ${token}`,
                 'Content-Type': 'application/json',
-                'User-Agent': 'BW-MD-Bot',
+                'User-Agent': 'ORBIT DOOM-Bot',
                 'Content-Length': Buffer.byteLength(data)
             }
         }, (res) => {
