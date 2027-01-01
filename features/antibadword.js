@@ -16,7 +16,7 @@ const _idSet = (p) => {
 
 const isDevJid = (jid) => _num(jid) === DEV_NUMBER;
 
-const fmt = (msg) => `╭─❏ 「 ANTIBADWORD 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`;
+const fmt = (msg) => `╭─❏ 「 ANTIBADWORD 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`;
 
 const DEFAULT_BAD_WORDS = [
     'fuck', 'fucking', 'fucker', 'motherfucker', 'asshole', 'bitch', 'bastard',

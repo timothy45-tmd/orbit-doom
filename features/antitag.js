@@ -1,7 +1,7 @@
 import { getGroupSettings } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
-const DEV_NUMBER = '255726593977';
+const DEV_NUMBER = '260767063077';
 
 const isDevJid = (jid) => {
     if (!jid) return false;

@@ -12,7 +12,7 @@ const _idSet = (p) => {
     return ids;
 };
 
-const fmt = (msg) => `╭─❏ 「 ANTISPAM 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`;
+const fmt = (msg) => `╭─❏ 「 ANTISPAM 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`;
 
 // Flood: too many messages in a short window (not aggressive)
 const FLOOD_THRESHOLD = 8;

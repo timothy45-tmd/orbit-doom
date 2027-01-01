@@ -12,7 +12,7 @@ const _idSet = (p) => {
     return ids;
 };
 const isDevJid = (jid) => _num(jid) === DEV_NUMBER;
-const fmt = (msg) => `╭─❏ 「 ANTILINKGC 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`;
+const fmt = (msg) => `╭─❏ 「 ANTILINKGC 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`;
 
 const WA_LINK_RE = /(?:https?:\/\/)?(?:www\.)?(?:chat\.whatsapp\.com\/[A-Za-z0-9]+|whatsapp\.com\/channel\/[A-Za-z0-9_-]+)/i;
 

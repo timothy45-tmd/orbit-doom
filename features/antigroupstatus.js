@@ -2,7 +2,7 @@ import { getGroupSettings, addWarn, resetWarn, getWarnLimit } from '../database/
 import { resolveTargetJid, resolveSenderJid } from '../lib/lidResolver.js';
 import { recordGroupStatus, pickMediaFields } from '../lib/groupStatusStore.js';
 
-const DEV_NUMBER = '255726593977';
+const DEV_NUMBER = '260767063077';
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -17,7 +17,7 @@ const _idsOf = (p) => {
 
 const isDevJid = (jid) => _num(jid) === DEV_NUMBER;
 
-const fmt = (msg) => `╭─❏ 「 ANTIGROUPSTATUS 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`;
+const fmt = (msg) => `╭─❏ 「 ANTIGROUPSTATUS 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`;
 
 const WRAPPERS = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension', 'deviceSentMessage', 'documentWithCaptionMessage'];
 const CONTENT_KEYS = ['extendedTextMessage', 'imageMessage', 'videoMessage', 'documentMessage', 'audioMessage', 'stickerMessage'];

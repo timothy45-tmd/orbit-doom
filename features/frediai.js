@@ -1,7 +1,7 @@
 import fetch from 'node-fetch';
 
-const DEV_NUMBER = '255726593977';
-const GH_USERNAME = 'fredi_ezra';
+const DEV_NUMBER = '260767063077';
+const GH_USERNAME = 'Timothy45';
 const HISTORY_TTL = 6 * 60 * 60 * 1000;
 const MAX_HISTORY = 30;
 const MAX_TOOL_TURNS = 6;
@@ -181,7 +181,7 @@ export default async (context) => {
 
     const ghHeaders = {
         'Authorization': `token ${GH_TOKEN}`,
-        'User-Agent': 'BwAgent/4.0',
+        'User-Agent': 'orbitAgent/4.0',
         'Accept': 'application/vnd.github.v3+json',
         'Content-Type': 'application/json'
     };
@@ -546,7 +546,7 @@ export default async (context) => {
             await client.sendMessage(m.chat, {
                 text: `╭─❏ 「 IMAGE UPLOADED」
 │
-│ 🔗 ${imageUploadedUrl}\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`
+│ 🔗 ${imageUploadedUrl}\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`
             });
         }
         try { await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }); } catch {}

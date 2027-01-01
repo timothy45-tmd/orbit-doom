@@ -27,7 +27,7 @@ const afkMap = new Map();
           afkMap.delete(senderNum);
           try {
               await client.sendMessage(m.chat, {
-                  text: `╭─❏ 「 BACK ONLINE」\n│ @${senderNum} finally crawled back.\n│ Was AFK for ${mins} min${mins !== 1 ? 's' : ''}.\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`,
+                  text: `╭─❏ 「 BACK ONLINE」\n│ @${senderNum} finally crawled back.\n│ Was AFK for ${mins} min${mins !== 1 ? 's' : ''}.\n【━━━━━━━━━━━━━━━】\n> ©powered by timothy45`,
                   mentions: [m.sender]
               });
           } catch {}
@@ -47,7 +47,7 @@ const afkMap = new Map();
               alerted.add(num);
               try {
                   await client.sendMessage(m.chat, {
-                      text: `╭─❏ 「 AFK ALERT」\n│ @${num} is currently AFK.\n│ Reason: ${reason || 'none given 💀'}\n│ Since: ${mins} min${mins !== 1 ? 's' : ''} ago\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`,
+                      text: `╭─❏ 「 AFK ALERT」\n│ @${num} is currently AFK.\n│ Reason: ${reason || 'none given 💀'}\n│ Since: ${mins} min${mins !== 1 ? 's' : ''} ago\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`,
                       mentions: [jid, m.sender]
                   });
               } catch {}

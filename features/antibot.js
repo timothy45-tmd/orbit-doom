@@ -11,7 +11,7 @@ const _idSet = (p) => {
     return ids;
 };
 
-const fmt = (msg) => `╭─❏ 「 ANTIBOT 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Fredi_Ezra`;
+const fmt = (msg) => `╭─❏ 「 ANTIBOT 」\n│ ${msg}\n【━━━━━━━━━━━━━━━】\n> ©powered by Timothy45`;
 
 const BURST_WINDOW_MS = 3000;
 const BURST_THRESHOLD = 10;
