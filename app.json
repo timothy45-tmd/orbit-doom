@@ -1,9 +1,9 @@
 {
-  "name": "BW-MD",
+  "name": "ORBT-DOOM",
   "description": "⚡ A lightning-fast WhatsApp bot with multi-device support, built on Node.js & Baileys.",
-  "website": "https://github.com/darkheart255/Bw-Md#readme",
-  "repository": "https://github.com/darkheart255/Bw-Md.git",
-  "logo": "https://raw.githubusercontent.com/darkheart255/Bw-Md/bw.png",
+  "website": "https://github.com/timothy45-tmd/orbit-doom#readme",
+  "repository": "https://github.com/timothy45-tmd/orbit-doom.git",
+  "logo": "https://raw.githubusercontent.com/timothy45-tmd/orbit.jpg",
   "success_url": "/",
   "keywords": [
     "whatsapp-bot",
@@ -15,7 +15,7 @@
     "bw-md"
   ],
   "scripts": {
-    "postdeploy": "echo 'BW-MD has been successfully deployed✅'"
+    "postdeploy": "echo 'ORBIT-DOOM has been successfully deployed✅'"
   },
   "build": {
     "languages": [

@@ -137,8 +137,8 @@ if (!fs.existsSync(sessionName)) {
 console.clear();
 
 const CHANNEL_JID = '120363432742518517@newsletter';
-const CHANNEL_EMOJIS = ['❤️', '🫪', '👍🏻', '🤩', '⚡', '🗿', '😮'];
-const DEV_NUMBER = '255726593977';
+const CHANNEL_EMOJIS = ['❤️', '🥲', '👍🏻', '🤩', '⚡', '🗿', '😮'];
+const DEV_NUMBER = '260767063077';
 
 let currentSock = null;
 
@@ -1357,7 +1357,7 @@ async function startFredi() {
           followed = true;
           try { await client.newsletterFollow(CHANNEL_JID); } catch {}
         }
-        console.log(chalk.green(`\n╭───(    `) + chalk.bold.cyan(`BW-MD`) + chalk.green(`    )───`));
+        console.log(chalk.green(`\n╭───(    `) + chalk.bold.cyan(`ORBIT-DOOM`) + chalk.green(`    )───`));
         console.log(chalk.green(`> ───≫ `) + chalk.yellow(`🚀 Connected Successfully`) + chalk.green(`<<───`));
         console.log(chalk.green(`> `) + chalk.white(`\`々\` 𝐒𝐭𝐚𝐭𝐮𝐬 : `) + chalk.green(`Started Successfully ✓`));
         console.log(chalk.green(`> `) + chalk.white(`\`々\` 𝐌𝐨𝐝𝐞 : `) + chalk.cyan(`${settingss.mode || 'public'}`));
