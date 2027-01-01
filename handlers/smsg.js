@@ -349,9 +349,9 @@ function smsg(conn, m, store, resolvedChatJid = null) {
     try {
       return conn.sendMessage(chatId, {
         text: String(text),
-        title: 'BW-MD',
+        title: 'ORBIT-DOOM',
         subtitle: '',
-        footer: '© Powered by fredi_ezra',
+        footer: '© Powered by Timothy45',
         interactiveButtons: [{ name: 'inapp_signup', buttonParamsJson: '{}' }],
         ...options
       });

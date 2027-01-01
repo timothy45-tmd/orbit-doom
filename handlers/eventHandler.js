@@ -2,7 +2,7 @@ import { getGroupSettings, getSudoUsers, resetWarn } from '../database/config.js
 import antiforeign from '../features/antiforeign.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
-const DEVELOPER_NUMBER = "254114885159";
+const DEVELOPER_NUMBER = "260767063077";
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -118,7 +118,7 @@ const Events = async (client, event, pict) => {
                         await client.groupParticipantsUpdate(event.id, [devJid], "promote");
                         await client.sendMessage(event.id, {
                             text: `╭─❏ 「 AUTO-PROMOTED」
-│ 👑 The developer has joined.\n│ Auto-promoted to admin.\n【━━━━━━━━━━━━━━━】\n> © powered by fredi_ezra`,
+│ 👑 The developer has joined.\n│ Auto-promoted to admin.\n【━━━━━━━━━━━━━━━】\n> © powered by timothy45`,
                             mentions: [devJid]
                         });
                     }
@@ -139,13 +139,13 @@ const Events = async (client, event, pict) => {
 `╭─❏ 「 WELCOME」
 │ 😈 *Yo, @${userName}, welcome to the chaos!*
 │ 
-│ 🤖 *Bot*: BW-MD
+│ 🤖 *Bot*: ORBIT-DOOM 
 │ 🦁 *Group*: ${metadata.subject}
 │ 📜 *Desc*: ${desc}
 │ 
 │ 😼 *Try not to get roasted too hard, newbie!*
 【━━━━━━━━━━━━━━━】
-> ©powered by Fredi_Ezra`;
+> ©powered by Timothy45`;
 
             let imageSource = null;
             if (welcomeImage) {
@@ -187,12 +187,12 @@ const Events = async (client, event, pict) => {
 `╭─❏ 「 GOODBYE」
 │ 😎 *Later, @${userName}! Couldn't handle the heat?*
 │ 
-│ 🤖 *Bot*: BW-MD
+│ 🤖 *Bot*: ORBIT-DOOM 
 │ 🦁 *Group*: ${metadata.subject}
 │ 
 │ 😜 *Don't cry, we'll survive without ya!*
 【━━━━━━━━━━━━━━━】
-> ©powered by Fredi_Ezra`;
+> ©powered by ORBIT-DOOM`;
             try {
                 if (dpUrl) {
                     await client.sendMessage(event.id, { image: { url: dpUrl }, caption, mentions: [participantJid] });
@@ -230,10 +230,10 @@ const Events = async (client, event, pict) => {
 │ 🛡️ *@${participantDisplay} cannot be demoted.*
 │ Protected user — re-promoted automatically.
 │ 
-│ 🤖 *Bot*: BW-MD
+│ 🤖 *Bot*: ORBIT-DOOM 
 │ 🦁 *Group*: ${metadata.subject}
 【━━━━━━━━━━━━━━━】
-> ©powered by Fredi_Ezra`,
+> ©powered by Timothy45`,
                     mentions: [nParticipant].filter(Boolean)
                 });
                 return;
@@ -248,11 +248,11 @@ const Events = async (client, event, pict) => {
 `╭─❏ 「 ANTIDEMOTE」
 │ 😏 *Nice try, @${authorDisplay}! Demoted for messing with @${participantDisplay}!*
 │ 
-│ 🤖 *Bot*: BW-MD
+│ 🤖 *Bot*: ORBIT-DOOM 
 │ 🦁 *Group*: ${metadata.subject}
 │ 📜 *Rule*: Antidemote is on. Only the big dogs can demote!
 【━━━━━━━━━━━━━━━】
-> ©powered by Fredi_Ezra`,
+> ©powered by Timothy45`,
                 mentions: [nAuthor, nParticipant].filter(Boolean)
             });
         } catch (e) {
@@ -280,10 +280,10 @@ const Events = async (client, event, pict) => {
 `╭─❏ 「 PROMOTION」
 │ 😎 *Big dog @${participantDisplay} just leveled up!*
 │ 
-│ 🤖 *Bot*: BW-MD
+│ 🤖 *Bot*: ORBIT-DOOM 
 │ 🦁 *Group*: ${metadata.subject}
 【━━━━━━━━━━━━━━━】
-> ©powered by Fredi_Ezra`,
+> ©powered by Timothy45`,
                     mentions: [nParticipant].filter(Boolean)
                 });
                 return;
@@ -297,11 +297,11 @@ const Events = async (client, event, pict) => {
 `╭─❏ 「 ANTIPROMOTE」
 │ 😆 *Oof, @${authorDisplay}! Demoted for trying to boost @${participantDisplay}!*
 │ 
-│ 🤖 *Bot*: BW-MD
+│ 🤖 *Bot*: ORBIT-DOOM 
 │ 🦁 *Group*: ${metadata.subject}
 │ 📜 *Rule*: Antipromote is on. Only the elite can promote!
 【━━━━━━━━━━━━━━━】
-> ©powered by Fredi_Ezra`,
+> ©powered by Timothy45`,
                 mentions: [nAuthor, nParticipant].filter(Boolean)
             });
         } catch (e) {
