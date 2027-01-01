@@ -2,12 +2,12 @@ import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const FOOT = `【━━━━━━━━━━━━━━━】
-〔❂〕 🤖 BW-MD
-〔❂〕 👑 frediezra
-〔❂〕 📞 wa.me/255726593977
+〔❂〕 🤖 ORBIT-DOOM 
+〔❂〕 👑 Timothy45 
+〔❂〕 📞 wa.me/260767063077
 〔❂〕 🌐 bw.vercel.app
 【━━━━━━━━━━━━━━━】
-> ©𝐁𝐖-𝐌𝐃 • 𝐁𝐞𝐬𝐭 𝐖𝐨𝐫𝐥𝐝`;
+> © ORBIT-DOOM`;
 
 const box = (title, body) => `【━━━━━━━━━━━━━━━】
 〔❂〕 「 ${title} 」
@@ -23,10 +23,10 @@ export default {
     const { client, m } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    const devPhone = '255726593977';
-    const devName = 'frediezra | BW Dev';
-    const devOrg = 'BW-MD Bot';
-    const githubUrl = 'https://github.com/darkheart255/Bw-Md';
+    const devPhone = '260767063077';
+    const devName = 'Timothy45 | ORBIT Dev';
+    const devOrg = 'ORBIT-DOOM Bot';
+    const githubUrl = 'https://github.com/timothy45-tmd/orbit-doom';
     const waUrl = `https://wa.me/${devPhone}`;
 
     try {
@@ -39,10 +39,10 @@ export default {
             hasMediaAttachment: false
           },
           body: {
-            text: "*乂  𝗢 𝗪 𝗡 𝗘 𝗥     ◦     𝗜 𝗡 𝗙 𝗢*\n✧ Tag : \n      ◦ @255726593977 🇹🇿\n\n✧ Rules : \n      ◦ _Don't call owner's number_\n      ◦ _Don't talk shit_\n      ◦ _Don't spam_\n      ◦ _Don't goon😡_"
+            text: "*乂  𝗢 𝗪 𝗡 𝗘 𝗥     ◦     𝗜 𝗡 𝗙 𝗢*\n✧ Tag : \n      ◦ @260767063077 🇹🇿\n\n✧ Rules : \n      ◦ _Don't call owner's number_\n      ◦ _Don't talk shit_\n      ◦ _Don't spam_\n      ◦ _Don't goon😡_"
           },
           footer: {
-            text: "𝐁𝐖-𝐌𝐃"
+            text: "ORBIT-DOOM"
           },
           nativeFlowMessage: {
             buttons: [
@@ -52,12 +52,12 @@ export default {
                   icon: "default",
                   start_datetime: "2026-06-10T10:37:10.967Z",
                   end_datetime: "2026-06-10T10:47:10.967Z",
-                  location: "BW-MD",
-                  booking_url: "https://wa.me/255726593977",
-                  phone_number: "+255726593977",
-                  booking_management_url: "https://whatsapp.com/channel/0029Vb9kLkQ3AzNZD7sM4z2i",
-                  description: "*◦ 👤 Name  :*  𝐟𝐫𝐞𝐝𝐢𝐞𝐳𝐫𝐚\n*◦ 📞 Number  :*  +255726593977\n*◦ 💭 Bio  :*  BW-MD Best World\n*◦ ⚡ Status  :*  _Developer_\n*◦ Country  :*  Tanzania\n",
-                  email: "frediezra360@gmail.com",
+                  location: "ORBIT-DOOM",
+                  booking_url: "https://wa.me/260767063077",
+                  phone_number: "+260767063077",
+                  booking_management_url: "https://whatsapp.com/channel/0029VbA2J0Y35fM4UYI9Pf13",
+                  description: "*◦ 👤 Name  :*  Timothy45\n*◦ 📞 Number  :*  +260767063077\n*◦ 💭 Bio  :*  ORBIT-DOOM Best World\n*◦ ⚡ Status  :*  _Developer_\n*◦ Country  :*  Tanzania\n",
+                  email: "botuse41@gmail.com",
                   display_text: "𝐌𝐨𝐫𝐞 𝐎𝐰𝐧𝐞𝐫𝐈𝐧𝐟𝐨",
                   display_content: {
                     display_language: "en",
@@ -75,7 +75,7 @@ export default {
                 name: "cta_url",
                 buttonParamsJson: JSON.stringify({
                   display_text: "🟩 𝐎𝐰𝐧𝐞𝐫 𝐍𝐮𝐦𝐛𝐞𝐫",
-                  url: "https://wa.me/255726593977"
+                  url: "https://wa.me/260767063077"
                 })
               }
             ],
@@ -83,7 +83,7 @@ export default {
           },
           contextInfo: {
             mentionedJid: [
-              "255726593977@s.whatsapp.net"
+              "260767063077@s.whatsapp.net"
             ]
           }
         }
